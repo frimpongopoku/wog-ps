@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Voice, Your Stage — July to December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F0E6;--warm-white:#FDF9F4;--primary:#8C2533;--primary-dark:#5E1520;
+  --gold:#BF8C2A;--gold-light:#EDD899;--blush:#E8C4B8;
+  --text:#1A0A08;--text-mid:#5A3830;--text-light:#9A7060;
+  --border:#DDD0BC;--shadow:rgba(50,15,10,0.08);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Nunito Sans',sans-serif;line-height:1.7;min-height:100vh}
+
+.hero{background:linear-gradient(140deg,#4A0E1A 0%,#8C2533 40%,#B84040 75%,#C46835 100%);color:white;padding:60px 40px 70px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 60%,rgba(255,210,140,.12) 0%,transparent 55%),radial-gradient(ellipse at 75% 20%,rgba(200,140,40,.1) 0%,transparent 50%)}
+.hero-tag{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-light);margin-bottom:18px;font-weight:700;position:relative;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-tag::before,.hero-tag::after{content:'';flex:1;max-width:60px;height:1px;background:var(--gold-light);opacity:.5}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5.5vw,3.5rem);font-weight:700;line-height:1.15;margin-bottom:14px;position:relative}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-size:1.02rem;opacity:.88;max-width:500px;margin:0 auto 28px;position:relative;line-height:1.65}
+.singer-note{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:8px 18px;font-size:.82rem;opacity:.9;position:relative;margin-bottom:24px}
+.hero-quote{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-size:.92rem;color:rgba(255,255,255,.62);max-width:380px;margin:0 auto;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+
+.sticky-bar{background:var(--primary-dark);padding:11px 32px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.prog-label{color:var(--gold-light);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.prog-track{flex:1;height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),#EDD050);border-radius:3px;transition:width .6s ease;width:0%}
+.prog-pct{color:white;font-size:.82rem;font-weight:700;min-width:38px;text-align:right}
+
+.phase-nav{display:flex;overflow-x:auto;background:var(--warm-white);border-bottom:2px solid var(--border);scrollbar-width:none;padding:0 24px}
+.phase-nav::-webkit-scrollbar{display:none}
+.phase-tab{padding:13px 17px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--text-light);cursor:pointer;border:none;background:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;font-family:'Nunito Sans',sans-serif;display:flex;align-items:center;gap:6px}
+.phase-tab:hover{color:var(--text)}
+.phase-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.phase-check{width:16px;height:16px;border-radius:50%;background:var(--gold);color:white;font-size:.6rem;display:inline-flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;font-weight:900}
+.phase-tab.done .phase-check{opacity:1}
+
+.content{max-width:820px;margin:0 auto;padding:36px 24px 80px;position:relative}
+.phase-pane{display:none;animation:fadeUp .3s ease}
+.phase-pane.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.phase-header{border-radius:16px;padding:30px 34px;color:white;margin-bottom:24px;position:relative;overflow:hidden}
+.phase-header .decor{position:absolute;right:-8px;bottom:-12px;font-size:110px;opacity:.08;line-height:1;pointer-events:none}
+.phase-eyebrow{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:7px;font-weight:700}
+.phase-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:9px}
+.phase-header p{font-size:.95rem;opacity:.88;max-width:480px;line-height:1.62}
+.singer-callout{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border-radius:20px;padding:6px 14px;font-size:.78rem;font-weight:700;margin-top:13px;letter-spacing:.01em}
+
+.week-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.week-card:hover{box-shadow:0 4px 20px var(--shadow)}
+.week-card.done-week{border-color:var(--gold)}
+.week-head{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none}
+.wk-num{width:34px;height:34px;border-radius:50%;background:var(--cream);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:var(--text-light);flex-shrink:0;transition:all .2s}
+.week-card.done-week .wk-num{background:var(--gold);border-color:var(--gold);color:white}
+.week-head-txt{flex:1}
+.week-head-txt h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--text)}
+.wk-sub{font-size:.77rem;color:var(--text-light);margin-top:2px}
+.wk-arrow{color:var(--text-light);font-size:.88rem;transition:transform .3s;flex-shrink:0}
+.week-card.open .wk-arrow{transform:rotate(90deg)}
+.week-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.week-body.open{max-height:2200px}
+.week-inner{padding:0 22px 22px;border-top:1.5px solid var(--border);padding-top:18px}
+
+.overview{font-size:.92rem;color:var(--text-mid);line-height:1.72;margin-bottom:18px;padding-left:14px;border-left:3px solid var(--blush)}
+.singer-insight{background:linear-gradient(135deg,rgba(140,37,51,.06),rgba(191,140,42,.06));border:1.5px solid rgba(191,140,42,.25);border-radius:9px;padding:13px 16px;margin-bottom:16px;font-size:.88rem;color:var(--text-mid);line-height:1.65}
+.singer-insight strong{color:#8C6020}
+.singer-insight::before{content:'🎵 ';font-size:.95rem}
+
+.sec-label{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--text-light);margin-bottom:10px;margin-top:18px}
+.task{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px;cursor:pointer}
+.task-box{width:21px;height:21px;border:2px solid var(--border);border-radius:5px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.task.checked .task-box{background:var(--primary);border-color:var(--primary)}
+.task.checked .task-box::after{content:'✓';color:white;font-size:.7rem;font-weight:900}
+.task-txt{font-size:.91rem;color:var(--text);line-height:1.6;flex:1}
+.task.checked .task-txt{text-decoration:line-through;color:var(--text-light)}
+
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.res-card{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:13px 15px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:5px;transition:all .2s}
+.res-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 14px var(--shadow)}
+.res-type{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.res-card h4{font-size:.87rem;font-weight:700;line-height:1.4;color:var(--text)}
+.res-by{font-size:.75rem;color:var(--text-light)}
+.res-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.badge-free{font-size:.65rem;font-weight:800;color:#1A5C30;background:#D0F0DC;padding:2px 9px;border-radius:20px}
+.badge-paid{font-size:.65rem;font-weight:800;color:#5A3E10;background:#F5E4C4;padding:2px 9px;border-radius:20px}
+.res-dur{font-size:.74rem;color:var(--text-light)}
+
+.practice{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);color:white;border-radius:11px;padding:17px 22px;margin-top:18px;position:relative;overflow:hidden}
+.practice::after{content:'✏️';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:2.2rem;opacity:.12}
+.prac-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold-light);margin-bottom:7px}
+.practice p{font-size:.9rem;line-height:1.65;opacity:.93;max-width:540px}
+
+.phase-done{display:none;background:linear-gradient(135deg,#BF8C2A,#D4B040);color:#1A0A08;border-radius:12px;padding:22px;margin-top:20px;text-align:center}
+.phase-done.show{display:block;animation:popIn .4s ease}
+@keyframes popIn{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+.phase-done h3{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:5px}
+.phase-done p{font-size:.87rem;opacity:.8}
+
+.intro-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:16px;padding:26px 28px;margin-bottom:26px;display:flex;gap:16px;align-items:flex-start}
+.intro-icon{font-size:2.2rem;flex-shrink:0;margin-top:2px}
+.intro-card h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:7px}
+.intro-card p{font-size:.91rem;color:var(--text-mid);line-height:1.7}
+.intro-tip{background:linear-gradient(135deg,rgba(140,37,51,.07),rgba(140,37,51,.03));border:1px solid rgba(140,37,51,.15);border-radius:9px;padding:13px 16px;margin-top:12px;font-size:.87rem;color:var(--text-mid);line-height:1.65}
+.intro-tip strong{color:var(--primary)}
+
+@media(max-width:620px){
+  .hero{padding:42px 20px 54px}
+  .phase-header{padding:20px 18px}
+  .res-grid{grid-template-columns:1fr}
+  .week-inner{padding:12px 14px;padding-top:14px}
+  .phase-tab{padding:11px 11px;font-size:.74rem}
+  .sticky-bar{padding:10px 16px}
+  .intro-card{flex-direction:column;gap:10px;padding:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">July → December · 6 Months · One Voice</div>
+  <h1>Your Voice, <em>Your Stage</em></h1>
+  <p class="hero-sub">You've already moved rooms with your singing. Now you'll move them with your words. Six months, one journey — from singer who speaks to speaker who commands.</p>
+  <div class="singer-note">🎵 Built for you — a performer who already knows the stage</div>
+  <p class="hero-quote">"The voice that sings already knows how to move people. It just needs to learn how to speak."</p>
+</div>
+
+<div class="sticky-bar">
+  <span class="prog-label">Your Progress</span>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <span class="prog-pct" id="progPct">0%</span>
+</div>
+
+<nav class="phase-nav" id="phaseNav"></nav>
+
+<div class="content" id="mainContent">
+  <div class="intro-card">
+    <div class="intro-icon">🌟</div>
+    <div>
+      <h2>You're not starting from zero.</h2>
+      <p>This roadmap is built knowing that you're a singer who regularly performs. That changes everything. Most beginners spend months learning what you already have. This journey is about <strong>translation, not construction</strong> — taking everything you do on the musical stage and bringing it fully to the speaking stage.</p>
+      <div class="intro-tip"><strong>How to use this:</strong> Work through one phase per month, July to December. Expand each week, check off your tasks, use the practice exercises. Your progress saves automatically. Don't skip the practice — it's where the real work happens.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const phases=[
+  {
+    id:1,month:"July",title:"The Bridge",icon:"🎵",
+    color:"#8C2533",darker:"#5E1520",
+    tagline:"You're not starting from zero. You're translating what you already know into a new language.",
+    singerNote:"Everything you do as a singer applies here. This month is about making that connection conscious and deliberate.",
+    done:"You made the connection. Your singing skills are your speaking skills — you can feel that now. July is done. August is about story.",
+    weeks:[
+      {
+        title:"Week 1–2: Map What You Already Have",
+        overview:"Here's the truth: most public speaking beginners spend their first two months learning what you already have from years of singing. Breath control. Vocal projection. Stage presence. The ability to hold a room emotionally. You have all of it. The challenge isn't skill — it's connection. You haven't yet linked what you do when you sing to what you can do when you speak. This week we make that connection explicit.",
+        insight:"When you sing a high note softly and the room goes quiet — that's dynamics. When you pause before the final chorus — that's the power of silence. When you close your eyes and mean a lyric — that's conviction. Every one of those tools works in speaking. You already own them.",
+        tasks:[
+          "Write down everything you do when performing at church — how you breathe, how you build to a moment, what you do with your body, how you connect with the room",
+          "Watch Julian Treasure's TED Talk — but watch it as a performer, not a student. Notice which techniques you already use when you sing",
+          "Record yourself giving a 2-minute talk about anything. Don't try to be good — just talk naturally.",
+          "Listen to a recent recording of yourself singing. Write down: what does your voice do when you sing that it completely abandoned when you spoke?"
+        ],
+        resources:[
+          {type:"📹 Video",title:"How to Speak So That People Want to Listen",by:"Julian Treasure · TED Talk",url:"https://www.youtube.com/watch?v=eIho2S0ZahI",free:true,dur:"10 min"},
+          {type:"📹 Video",title:"Your Body Language May Shape Who You Are",by:"Amy Cuddy · TED Talk",url:"https://www.youtube.com/watch?v=Ks-_Mh1QhMc",free:true,dur:"21 min"}
+        ],
+        practice:"Take a song you know and love. Strip out the melody entirely and speak the lyrics as a monologue — with full conviction and emotion, the way you'd tell a story. Record it. Notice how your voice naturally breathes, builds and pauses even without the music. That voice? That is your speaking voice. It was always in there."
+      },
+      {
+        title:"Week 3–4: Speak Like the Performer You Are",
+        overview:"Speaking is not 'just talking.' It's performance. And you are a performer. The only real difference between a singer on stage and a speaker on stage is this: the singer has a melody to carry the emotion. The speaker has to build that emotion through story and conviction alone. Everything else — the stage presence, the breathing, the dynamics, the timing — transfers directly. This week you start doing it deliberately.",
+        insight:"Watch a speaker you admire and listen like a musician. You'll hear it immediately: the tempo changes, the quiet moments, the held beat before something important. They're doing exactly what you do when you perform. Now you need to do it without the music.",
+        tasks:[
+          "Watch Simon Sinek's TED Talk — pay attention to his DELIVERY only. Mute it if you need to first. Notice his pacing, his pauses, his quiet moments. He's doing what great singers do.",
+          "Take a 60-second personal story and tell it with full vocal dynamics — soft in one moment, stronger in another, a real pause before the key line",
+          "Record a 2-minute talk on something you care about, consciously bringing your singer instincts",
+          "Watch it back: where did your speaking voice come alive? Where did it go flat? The flat moments are your practice targets."
+        ],
+        resources:[
+          {type:"📹 Video",title:"How Great Leaders Inspire Action — Study His Delivery",by:"Simon Sinek · TED Talk",url:"https://www.youtube.com/watch?v=qp0HIF3SfI4",free:true,dur:"18 min"},
+          {type:"📹 Video",title:"Vocal Variety — The Speaker's Most Powerful Tool",by:"Vinh Giang · YouTube",url:"https://www.youtube.com/@VinhGiangOfficial",free:true,dur:"12 min"}
+        ],
+        practice:"Watch any TED Talk you admire — once with no sound, once with sound. As a performer, you'll notice things others miss: where they breathe, where they slow down before something important, where they let silence carry the weight. Write down 3 specific things you want to consciously borrow for your own speaking."
+      }
+    ]
+  },
+  {
+    id:2,month:"August",title:"Story Is Your New Instrument",icon:"📖",
+    color:"#7A4F1F",darker:"#4A2E0A",
+    tagline:"What music used to carry for you, story must now carry. Learn to build emotion without a melody.",
+    singerNote:"In a song, the melody does half the emotional work for you. In a speech, story does that work. This month you learn to build it.",
+    done:"You have a story. You have structure. You have a 3-minute speech that belongs to you. This is the foundation everything else is built on.",
+    weeks:[
+      {
+        title:"Week 5–6: Story Is Your New Song",
+        overview:"When you perform a song, the music carries the emotion before you sing a single word. The chord progression builds tension. The melody rises. The bridge breaks, and something in the room shifts. People feel it without needing to understand it. When you speak, you don't have that scaffolding. You have to build all of it — the tension, the rise, the turn, the release — through story alone. The good news: a great speech arc is strikingly similar to a great song structure. Hook, build, tension, turn, payoff. It's the same shape.",
+        insight:"Think of a song you perform that genuinely moves people. What is it about that song's story that makes it land? Now ask yourself: do you have a personal story with the same emotional core? Most singers do. That story is the foundation of your most powerful speech.",
+        tasks:[
+          "Watch both TED Talks below — after each one, write down the emotional arc. Where did it build? Where did it turn? Where did the payoff land?",
+          "List 5 personal stories from your life — real, specific, yours. Funny, painful, embarrassing, proud. Anything that actually happened.",
+          "Circle the ONE story that gives you a feeling when you remember it. That's your material.",
+          "Tell that story out loud — no notes, no prep. Just tell it like you'd tell a close friend. Record it."
+        ],
+        resources:[
+          {type:"📹 Video",title:"The Clues to a Great Story",by:"Andrew Stanton (WALL·E, Toy Story) · TED",url:"https://www.youtube.com/watch?v=KxDwieKpawg",free:true,dur:"20 min"},
+          {type:"📹 Video",title:"The Power of Vulnerability",by:"Brené Brown · TED",url:"https://www.youtube.com/watch?v=iCvmsMzlF7o",free:true,dur:"20 min"}
+        ],
+        practice:"After telling your story, ask: what is the emotional journey of this story? Map it like a musician would map a song — where does it start (calm, tense, curious?), where does it build, where is the turn, where does it resolve? Knowing this map means you can perform it, not just tell it."
+      },
+      {
+        title:"Week 7–8: Build Your First Real Speech",
+        overview:"Story structure in speaking is simple: Setup (where we are and who you were) → Tension (something was wrong, at stake, or changing) → Turn (the moment things shifted) → Lesson (what it means, what the audience can take away). That is the skeleton of virtually every great speech. This week you build your first complete one — 3 minutes — and practice it until it lives inside you, not just on the page.",
+        insight:"A song you've sung a hundred times doesn't need a lyric sheet anymore. You know it in your body. That's the goal with your speech. Not memorized word for word — internalized, the way you internalize music. When you own it that deeply, you can perform it.",
+        tasks:[
+          "Take your best story and build it: Hook → Setup → Tension → The Turn → The Lesson → A strong close",
+          "Write it out fully first — then learn it until you don't need the page",
+          "Practice it 10 times. Full run-through each time. No stopping mid-way.",
+          "Record the final version. Watch it back — write down 3 things you're proud of"
+        ],
+        resources:[
+          {type:"📹 Course",title:"TED's Official Free Public Speaking Course",by:"TED · YouTube Playlist",url:"https://www.youtube.com/playlist?list=PLJicmE8fK0EhSSdarWwp8GKSYUnPd1u8o",free:true,dur:"Full course"},
+          {type:"📹 Video",title:"The Secret Structure of Great Talks",by:"Nancy Duarte · TED",url:"https://www.youtube.com/watch?v=1nYFpuc2Umk",free:true,dur:"18 min"}
+        ],
+        practice:"Deliver your 3-minute speech in an empty room — or if you can access the church when it's quiet, do it there. A singer knows the room changes the performance. Feel how your voice fills the space when you're speaking with conviction. Let it fill it."
+      }
+    ]
+  },
+  {
+    id:3,month:"September",title:"Real Audiences",icon:"🎤",
+    color:"#285C38",darker:"#0F3420",
+    tagline:"You already know what it feels like to perform. Now you learn what it feels like to speak — and to be evaluated.",
+    singerNote:"The stage doesn't scare you. This month is about learning to read speaking feedback the way you'd read a voice coach's notes — as data, not judgment.",
+    done:"You've spoken to real people. Been formally evaluated. Survived and grown. Most people never get this far. You did it in month 3.",
+    weeks:[
+      {
+        title:"Week 9–10: Inner Circle First",
+        overview:"Your first real speaking audience should be people who love you. Give them your 3-minute speech. This will feel different from a musical performance — there's no instrumentation to fill the silence, no familiar melody people can follow along with. It's just you, your words, and the room. Notice what carries over from your singing performances naturally, and what you have to consciously build. That observation is your roadmap.",
+        insight:"You've performed at church in front of people who love you many times. You know what it feels like for a room to be with you. Hold onto that feeling as a reference point when you speak. That feeling is available to you as a speaker too — it just takes a different path to get there.",
+        tasks:[
+          "Give your 3-minute speech to your husband — full speech, no stopping",
+          "Give it to one other trusted person (friend, family member)",
+          "Ask each of them just one question: 'What was the one moment that stayed with you?'",
+          "Find a Toastmasters club (local or virtual at toastmasters.org/find-a-club) — attend as a guest this week"
+        ],
+        resources:[
+          {type:"🔧 Tool",title:"Find a Toastmasters Club Near You",by:"Toastmasters International",url:"https://www.toastmasters.org/find-a-club",free:true,dur:"5 min"},
+          {type:"📹 Video",title:"World Champion of Public Speaking 2014 — Watch His Performance",by:"Dananjaya Hettiarachchi · YouTube",url:"https://www.youtube.com/watch?v=bbz2boNSeL0",free:true,dur:"10 min"}
+        ],
+        practice:"After your inner circle performances, write in your Speaking Journal: what did I do naturally as a speaker that I also do as a singer? What disappeared the moment I started speaking? That gap is your exact practice focus for the rest of September."
+      },
+      {
+        title:"Week 11–12: Your First Public Speech",
+        overview:"Toastmasters has a formal first speech called the Ice Breaker — 4 to 6 minutes about who you are. For a typical beginner, this is the most terrifying moment of the journey. For you, it's a performance with words instead of music. You have performed in front of bigger rooms with higher stakes. The goal here is not survival — it's to step onto that speaking stage with the same energy and ownership you bring to the musical stage. Because they are the same stage.",
+        insight:"The night before your first public performance of any song, you didn't try to learn the song again — you'd already done the work. You just reminded yourself why the song mattered. Do the same thing the night before this speech.",
+        tasks:[
+          "Sign up to deliver the Ice Breaker speech at your Toastmasters club",
+          "Prepare a 4–6 minute talk: your story, who you are, where you're going",
+          "Practice it 12–15 times. On the last few runs, you're not practicing lines — you're performing.",
+          "On the day: walk to that speaking stage the way you walk to the front of the church to lead worship"
+        ],
+        resources:[
+          {type:"📹 Video",title:"Tips for Your Toastmasters Ice Breaker Speech",by:"YouTube Search",url:"https://www.youtube.com/results?search_query=toastmasters+icebreaker+speech+tips",free:true,dur:"10 min"},
+          {type:"👥 Community",title:"r/PublicSpeaking — Connect with Others on the Same Journey",by:"Reddit",url:"https://www.reddit.com/r/PublicSpeaking/",free:true,dur:"Ongoing"}
+        ],
+        practice:"The night before your Ice Breaker: don't run the speech. Instead, remember the last time you performed at church and the room was fully with you. What did that feel like in your body? What was present in you? Take that thing. Bring it to the speaking stage tomorrow. It belongs there."
+      }
+    ]
+  },
+  {
+    id:4,month:"October",title:"Own Your Stage",icon:"✨",
+    color:"#2A4080",darker:"#1A2A5C",
+    tagline:"Develop your identity as a speaker — fully yours, built from the performer you already are.",
+    singerNote:"Great singers don't imitate other singers — they develop a voice that's unmistakably theirs. Same with speakers. This month you find yours.",
+    done:"You have a speaking identity now. Your voice — all of it — is working for you. And you know what you stand for. October done.",
+    weeks:[
+      {
+        title:"Week 13–14: Your Voice, Fully Transferred",
+        overview:"You have one of the biggest advantages any speaker can have: you already know what your voice is capable of. Singers understand breath, register, dynamics, and the emotional weight of silence in ways most speakers never learn. This week the transfer becomes permanent and deliberate — so your speaking voice stops being a pale copy of your singing voice and starts being its own powerful, fully-deployed instrument.",
+        insight:"The 4 Ps of voice in speaking — Pitch, Pace, Pause, Power — are the same 4 dimensions you navigate every time you sing. You drop your pitch to convey gravity. You slow down before a big moment. You let silence hold something. You build to a powerful note. All of that applies here, exactly as it is.",
+        tasks:[
+          "Practice the 4 Ps deliberately in one speech: Pitch (vary high and low intentionally), Pace (slow right down in key moments), Pause (hold the silence — 3 full seconds before something important), Power (project, but also whisper for intimacy)",
+          "Record a 3-minute speech with the explicit goal of maximum vocal variety",
+          "Compare it to your Week 3–4 recording — the difference should be clear now",
+          "Ask your husband: which moments felt most alive to him as an audience?"
+        ],
+        resources:[
+          {type:"📹 Video",title:"How to Speak So That People Want to Listen — The Vocal Toolbox",by:"Julian Treasure · TED",url:"https://www.youtube.com/watch?v=eIho2S0ZahI",free:true,dur:"10 min"},
+          {type:"📹 Video",title:"Vocal Variety Masterclass for Speakers",by:"Vinh Giang · YouTube",url:"https://www.youtube.com/@VinhGiangOfficial",free:true,dur:"12 min"}
+        ],
+        practice:"Take the most powerful moment in your speech and speak it as a near-whisper — with absolute conviction. Record it. Then speak the same moment at full projection. Compare. A singer knows the whisper can break a room open in ways the shout can't. Use that knowledge. It's yours."
+      },
+      {
+        title:"Week 15–16: Your WHY as a Speaker",
+        overview:"The most magnetic speakers — like the most magnetic performers — speak from a place of deep purpose. They're not trying to impress anyone. They have something they need the world to hear. As a singer, you understand this on an instinctive level: the best performances aren't about technique, they're about conviction. This week you find your conviction as a speaker. Your message. Your WHY.",
+        insight:"Think of the songs that mean the most to you when you perform them — not technically the hardest, but the ones that cost you something to sing. The ones where you're not just performing, you're saying something true. Your best speeches will come from that same place.",
+        tasks:[
+          "Watch Simon Sinek's full Start With Why talk",
+          "Spend 30 minutes journaling: what do you care about most? What injustice moves you? What do you know — from your faith, your life, your experience as a young mother — that others need to hear?",
+          "Write your speaking mission in one sentence: 'I speak because...' or 'My voice exists to...'",
+          "Deliver a 5-minute speech on that topic — camera, full conviction, no notes"
+        ],
+        resources:[
+          {type:"📹 Video",title:"How Great Leaders Inspire Action (Start With Why)",by:"Simon Sinek · TED Talk",url:"https://www.youtube.com/watch?v=qp0HIF3SfI4",free:true,dur:"18 min"},
+          {type:"📹 Course",title:"Chris Anderson on Public Speaking (Free Course)",by:"Acumen Academy",url:"https://acumenacademy.org/course/chris-anderson-on-public-speaking/",free:true,dur:"~1 hour"}
+        ],
+        practice:"Write your speaking mission and put it where you'll see it before every practice. It should give you the same feeling that your most meaningful worship song gives you — that sense of being part of something bigger than yourself. If it doesn't stir something, keep rewriting until it does."
+      }
+    ]
+  },
+  {
+    id:5,month:"November",title:"Expand Your Range",icon:"🚀",
+    color:"#5C2080",darker:"#3A1050",
+    tagline:"Be fluent in any room — prepared or off-the-cuff, intimate gathering or large crowd.",
+    singerNote:"A great vocalist can sing in any context — a cathedral, a studio, a living room. A great speaker needs the same range. This month you build it.",
+    done:"You can hold any room now. On the spot or prepared. Ten people or a hundred. Motivational or informational. You have range. That's rare.",
+    weeks:[
+      {
+        title:"Week 17–18: Speak Without Preparation",
+        overview:"Impromptu speaking is where you find out how deep your confidence really goes. A prepared speech is like a rehearsed set — you've run it, you know it. An impromptu speech is like being handed a microphone with no song and no key. This is where your training shows. The PREP formula gives you a structure that kicks in instantly: Point → Reason → Example → Point restated. It's simple, it's fast, and it works.",
+        insight:"Musicians who do a lot of live performance develop the ability to improvise — to find the right note in the moment because they've internalized the scales. Impromptu speaking is the same thing. The more you practice it, the more your instincts take over. Start now.",
+        tasks:[
+          "Go to Toastmasters Table Topics — show up and speak on random topics with 60–90 seconds notice",
+          "Daily at home: ask your husband to give you a random topic. Speak for 90 seconds. No prep at all.",
+          "Use PREP: state your point, give one reason, use a quick personal example, restate your point",
+          "Record 3 impromptu sessions across the week and compare day 1 to day 7"
+        ],
+        resources:[
+          {type:"📹 Video",title:"How to Speak Well When Put on the Spot (PREP Formula)",by:"Alex Lyon · YouTube",url:"https://www.youtube.com/results?search_query=impromptu+speaking+PREP+formula",free:true,dur:"10 min"},
+          {type:"📹 Video",title:"Mastering Table Topics at Toastmasters",by:"YouTube Search",url:"https://www.youtube.com/results?search_query=toastmasters+table+topics+tips+beginners",free:true,dur:"8 min"}
+        ],
+        practice:"Every day this week: random word generator (randomwordgenerator.com), get a topic, set 90 seconds on your phone, speak. On day 7, compare your recording to day 1. You already know what consistent practice does from years of vocal training. This is the same thing."
+      },
+      {
+        title:"Week 19–20: Bigger Rooms, Different Registers",
+        overview:"Just as a vocalist needs to know how to perform in different contexts — a Sunday service, a stadium, an intimate gathering, a studio — a speaker needs to be fluent in different registers. Informational (teaching something), Persuasive (convincing someone), and Inspirational/Motivational (moving someone to feel or act). You're naturally strongest in the motivational register — it's what singing at church has trained you for. Now you round out the others.",
+        insight:"This month, find and secure a real speaking opportunity with 20+ people. You've performed to bigger rooms. A speaking opportunity with 20 people is not intimidating for you — it's just a different instrument in the same room you've always performed in.",
+        tasks:[
+          "Study the 3 speech types — give one of each (4 minutes each) on 3 separate days",
+          "Find and secure ONE real speaking opportunity with 20+ people (church, community group, workplace, school)",
+          "Prepare a 5–8 minute speech tailored to that specific audience and occasion",
+          "After the talk: write in your Speaking Journal — what did a bigger speaking room feel like compared to Toastmasters?"
+        ],
+        resources:[
+          {type:"📹 Video",title:"Types of Speeches and When to Use Each",by:"Alex Lyon · YouTube",url:"https://www.youtube.com/results?search_query=types+of+speeches+informational+persuasive+inspirational",free:true,dur:"12 min"},
+          {type:"📖 Book",title:"Talk Like TED: The 9 Public-Speaking Secrets of the World's Top Minds",by:"Carmine Gallo — Book (~$12–15)",url:"https://www.amazon.com/Talk-Like-TED-Public-Speaking-Secrets/dp/1250061539",free:false,dur:"Read across Nov–Dec"}
+        ],
+        practice:"Before your bigger room talk: arrive early. Stand at the front before anyone comes in. Singers do this — walk the stage, feel the acoustics, claim the space before the first note. Do the same as a speaker. The room becomes yours before you say your first word."
+      }
+    ]
+  },
+  {
+    id:6,month:"December",title:"The Signature Talk",icon:"👑",
+    color:"#1A3A5C",darker:"#0E2238",
+    tagline:"Every great singer has a signature song. Every great speaker has a signature talk. This month, you build and deliver yours.",
+    singerNote:"A signature song is the fullest expression of who a singer is. Your signature talk is the same — the speech only you can give, in your way, with your conviction.",
+    done:"You did it. Six months. From July to December. You found your voice as a speaker — and it turned out it was always the same voice that has been moving rooms all along. Just a different stage.",
+    weeks:[
+      {
+        title:"Week 21–22: Build Your Signature Talk",
+        overview:"Your signature talk is the speech that defines you — the one people remember, the one you'll be known for. A great singer doesn't just perform songs: they perform themselves. Their signature song is the fullest expression of who they are, what they believe, and what they want to give to the room. Your signature talk is the exact same thing, but with words. It should carry your story, your conviction, your voice, and a message the world needs from you specifically.",
+        insight:"You've been building towards this talk since July. All the story work, the vocal work, the practice, the feedback — all of it was preparation for this. Build it the way you'd learn a song you really want to perform: understand it deeply, rehearse it until it lives in you, then perform it.",
+        tasks:[
+          "Choose your topic: something you know deeply, believe in fiercely, and can speak about with genuine fire",
+          "Build a 10-minute talk: a strong opening hook → 2 personal stories tied to your central message → a powerful close that leaves the room with something to carry home",
+          "Write it out fully — then internalize it until you don't need the page, the way you internalize a song",
+          "Rehearse it 3 full times this week, no stopping — get all the way through each time"
+        ],
+        resources:[
+          {type:"📹 Video",title:"'I See Something in You' — 2014 World Champion Speech",by:"Dananjaya Hettiarachchi · YouTube",url:"https://www.youtube.com/watch?v=bbz2boNSeL0",free:true,dur:"10 min"},
+          {type:"📹 Course",title:"TED's Official Free Public Speaking Course (Full Playlist)",by:"TED · YouTube",url:"https://www.youtube.com/playlist?list=PLJicmE8fK0EhSSdarWwp8GKSYUnPd1u8o",free:true,dur:"Full course"}
+        ],
+        practice:"Rehearse your signature talk 10 times before the capstone. On the last 3 runs, don't practice your lines — practice performing. A singer, after enough rehearsal, stops thinking about the notes and starts thinking about the feeling. Get there. That shift is everything."
+      },
+      {
+        title:"Week 23–24: Find the Stage. Deliver. Celebrate.",
+        overview:"Everything you have built since July points here. Find a real stage — a speaking slot at church, a community event, a workplace talk, a women's group, a TEDx application — anything with a real audience. Deliver your signature talk. Then come home, put your daughter to bed, and celebrate what you became in these 6 months.",
+        insight:"You started this journey as a singer who wanted to speak. You're finishing it as a speaker who also happens to sing. Those are two different people. The one standing here now earned every inch of that distance.",
+        tasks:[
+          "Secure your speaking opportunity (if not already done in November)",
+          "Do 3 final full rehearsals — recording the last one",
+          "Share that recording with 2–3 people you trust and ask for one specific, honest piece of feedback each",
+          "Deliver your signature talk. Breathe. Remember your WHY. Own the room.",
+          "Write your final Speaking Journal entry: who were you in July? Who are you now?"
+        ],
+        resources:[
+          {type:"🔧 Tool",title:"Find TEDx Events Near You (Some Accept Applications)",by:"TED.com",url:"https://www.ted.com/tedx/events",free:true,dur:"10 min"},
+          {type:"📹 Video",title:"Pre-Performance Ritual: The 30 Minutes Before You Go On",by:"YouTube Search",url:"https://www.youtube.com/results?search_query=pre+speech+ritual+routine+public+speaking",free:true,dur:"8 min"}
+        ],
+        practice:"After your capstone — before the adrenaline fully fades — find a quiet moment and write: what do you know now that you didn't know in July? What does your voice mean to you now, as both a singer and a speaker? Write it. Keep it. Your daughter will read it one day."
+      }
+    ]
+  }
+];
+
+// BUILD TABS
+const nav=document.getElementById('phaseNav');
+phases.forEach((p,i)=>{
+  const btn=document.createElement('button');
+  btn.className='phase-tab'+(i===0?' active':'');
+  btn.dataset.phase=i;
+  btn.innerHTML=`${p.icon} ${p.month} <span class="phase-check">✓</span>`;
+  btn.addEventListener('click',()=>switchPhase(i));
+  nav.appendChild(btn);
+});
+
+// BUILD PANES
+const content=document.getElementById('mainContent');
+phases.forEach((p,pi)=>{
+  const pane=document.createElement('div');
+  pane.className='phase-pane'+(pi===0?' active':'');
+  pane.id=`pane-${pi}`;
+
+  const weekCards=p.weeks.map((w,wi)=>{
+    const wid=`p${pi}w${wi}`;
+    const tasks=w.tasks.map((t,ti)=>{
+      const key=`${wid}t${ti}`;
+      const checked=localStorage.getItem(key)==='1';
+      return `<div class="task ${checked?'checked':''}" data-key="${key}" onclick="toggleTask(this)">
+        <div class="task-box"></div><span class="task-txt">${t}</span>
+      </div>`;
+    }).join('');
+    const resources=w.resources.map(r=>`
+      <a class="res-card" href="${r.url}" target="_blank" rel="noopener">
+        <span class="res-type">${r.type}</span>
+        <h4>${r.title}</h4>
+        <div class="res-by">${r.by}</div>
+        <div class="res-footer">
+          <span class="${r.free?'badge-free':'badge-paid'}">${r.free?'Free':'Paid'}</span>
+          <span class="res-dur">${r.dur}</span>
+        </div>
+      </a>`).join('');
+    const doneCount=w.tasks.filter((_,ti)=>localStorage.getItem(`${wid}t${ti}`)==='1').length;
+    const isDoneWeek=doneCount===w.tasks.length;
+    return `
+    <div class="week-card ${isDoneWeek?'done-week':''}" id="wc-${wid}">
+      <div class="week-head" onclick="toggleWeek('${wid}')">
+        <div class="wk-num">${wi+1}</div>
+        <div class="week-head-txt">
+          <h3>${w.title}</h3>
+          <div class="wk-sub">${doneCount}/${w.tasks.length} tasks complete</div>
+        </div>
+        <span class="wk-arrow">▶</span>
+      </div>
+      <div class="week-body" id="wb-${wid}">
+        <div class="week-inner">
+          <p class="overview">${w.overview}</p>
+          ${w.insight?`<div class="singer-insight">${w.insight}</div>`:''}
+          <div class="sec-label">This Week's Tasks</div>
+          ${tasks}
+          <div class="sec-label">Watch &amp; Learn</div>
+          <div class="res-grid">${resources}</div>
+          <div class="practice">
+            <div class="prac-label">Practice Exercise</div>
+            <p>${w.practice}</p>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  pane.innerHTML=`
+    <div class="phase-header" style="background:linear-gradient(135deg,${p.darker} 0%,${p.color} 100%)">
+      <div class="phase-eyebrow">Phase ${p.id} of 6 · ${p.month}</div>
+      <h2>${p.icon} ${p.title}</h2>
+      <p>${p.tagline}</p>
+      <div class="singer-callout">🎵 ${p.singerNote}</div>
+      <div class="decor">${p.icon}</div>
+    </div>
+    ${weekCards}
+    <div class="phase-done" id="done-${pi}">
+      <h3>🎉 ${p.month} Complete!</h3>
+      <p>${p.done}</p>
+    </div>`;
+  content.appendChild(pane);
+});
+
+function switchPhase(idx){
+  document.querySelectorAll('.phase-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.phase-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`pane-${idx}`).classList.add('active');
+  document.querySelectorAll('.phase-tab')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleWeek(wid){
+  const card=document.getElementById(`wc-${wid}`);
+  const body=document.getElementById(`wb-${wid}`);
+  const isOpen=card.classList.contains('open');
+  card.closest('.phase-pane').querySelectorAll('.week-card.open').forEach(c=>{
+    if(c!==card){c.classList.remove('open');c.querySelector('.week-body').classList.remove('open')}
+  });
+  card.classList.toggle('open',!isOpen);
+  body.classList.toggle('open',!isOpen);
+}
+function toggleTask(el){
+  el.classList.toggle('checked');
+  const key=el.dataset.key;
+  el.classList.contains('checked')?localStorage.setItem(key,'1'):localStorage.removeItem(key);
+  updateWeekCard(el);
+  updateProgress();
+}
+function updateWeekCard(taskEl){
+  const wid=taskEl.closest('.week-body').id.replace('wb-','');
+  const card=document.getElementById(`wc-${wid}`);
+  const done=card.querySelectorAll('.task.checked').length;
+  const total=card.querySelectorAll('.task').length;
+  card.querySelector('.wk-sub').textContent=`${done}/${total} tasks complete`;
+  card.classList.toggle('done-week',done===total);
+  checkPhaseComplete(card);
+}
+function checkPhaseComplete(cardEl){
+  const pane=cardEl.closest('.phase-pane');
+  const allDone=[...pane.querySelectorAll('.week-card')].every(w=>w.classList.contains('done-week'));
+  const paneIdx=[...document.querySelectorAll('.phase-pane')].indexOf(pane);
+  const banner=document.getElementById(`done-${paneIdx}`);
+  banner.classList.toggle('show',allDone);
+  document.querySelectorAll('.phase-tab')[paneIdx].classList.toggle('done',allDone);
+}
+function updateProgress(){
+  let total=0,done=0;
+  phases.forEach((p,pi)=>p.weeks.forEach((w,wi)=>w.tasks.forEach((_,ti)=>{
+    total++;if(localStorage.getItem(`p${pi}w${wi}t${ti}`)==='1')done++;
+  })));
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progPct').textContent=pct+'%';
+}
+updateProgress();
+phases.forEach((_,pi)=>{
+  const pane=document.getElementById(`pane-${pi}`);
+  const allDone=[...pane.querySelectorAll('.week-card')].every(w=>w.classList.contains('done-week'));
+  if(allDone){document.getElementById(`done-${pi}`).classList.add('show');document.querySelectorAll('.phase-tab')[pi].classList.add('done')}
+});
+</script>
+</body>
+</html>
